@@ -49,7 +49,7 @@
 		"accountWillBeDeleted": "Dein Account wird gelöscht, einschließlich aller Projekte, Aufgaben und Anhänge, die du möglicherweise erstellst."
 	},
 	"ready": {
-		"loading": "Vikunja wird geladen…",
+		"loading": "Aufgaben werden geladen…",
 		"errorOccured": "Es ist ein Fehler aufgetreten:",
 		"checkApiUrl": "Bitte überprüfe, ob die API-Url stimmt.",
 		"rateLimited": "Der Server hat zu viele Anfragen erhalten. Bitte warte einen Moment und lade die Seite neu.",
@@ -932,7 +932,7 @@
 		"imprint": "Impressum",
 		"privacy": "Datenschutzerklärung",
 		"closeSidebar": "Seitenleiste schließen",
-		"home": "Vikunja Startseite",
+		"home": "Startseite",
 		"toggleChildProjects": "Unterprojekte ein-/ausschalten",
 		"main": "Hauptnavigation",
 		"savedFilters": "Gespeicherte Filter"

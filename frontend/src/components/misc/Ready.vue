@@ -1,13 +1,9 @@
 <template>
-	<!-- This is a workaround to get the sw to "see" the to-be-cached version of the offline background image -->
-	<div
-		class="offline"
-		style="height: 0;width: 0;"
-	/>
 	<div
 		v-if="!online"
 		class="app offline"
 	>
+		<Logo class="logo" />
 		<div class="offline-message">
 			<h1 class="title">
 				{{ $t('offline.title') }}
@@ -66,7 +62,7 @@
 </template>
 
 <script lang="ts" setup>
-import Logo from '@/assets/logo.svg?component'
+import Logo from '@/assets/unlimited-signet.svg?component'
 import ApiConfig from '@/components/misc/ApiConfig.vue'
 import Message from '@/components/misc/Message.vue'
 import CustomTransition from '@/components/misc/CustomTransition.vue'
@@ -116,23 +112,23 @@ const baseStore = useBaseStore()
 }
 
 .offline {
-	background: url('@/assets/llama-nightscape.jpg') no-repeat center;
-	background-size: cover;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	background: var(--grey-100);
 	block-size: 100vh;
 }
 
 .offline-message {
 	text-align: center;
-	position: absolute;
-	inline-size: 100vw;
-	inset-block-end: 5vh;
-	color: $white;
+	color: var(--text);
 	padding: 0 1rem;
 }
 
 .title {
 	text-align: center;
-	color: $white;
+	color: var(--grey-900);
 	font-weight: 700 !important;
 	font-size: 1.5rem;
 }

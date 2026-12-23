@@ -273,6 +273,10 @@ func serveFile(c *echo.Context, file io.ReadSeeker, info os.FileInfo, etag strin
 	if err != nil {
 		return err
 	}
+	// Icons keep their name when they change, unlike the hashed build artifacts.
+	if path := c.Request().URL.Path; strings.HasSuffix(path, "/favicon.ico") || strings.Contains(path, "/images/icons/") {
+		cacheControl = cacheControlNone
+	}
 	c.Response().Header().Set("Cache-Control", cacheControl)
 
 	http.ServeContent(c.Response(), c.Request(), info.Name(), info.ModTime(), file)

@@ -232,10 +232,6 @@
 				:label="$t('user.settings.general.playSoundWhenDone')"
 			/>
 			<FormCheckbox
-				v-model="settings.frontend_settings.allow_icon_changes"
-				:label="$t('user.settings.general.allowIconChanges')"
-			/>
-			<FormCheckbox
 				v-model="settings.frontend_settings.always_show_bucket_task_count"
 				:label="$t('user.settings.general.alwaysShowBucketTaskCount')"
 			/>
