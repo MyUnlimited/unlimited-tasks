@@ -171,9 +171,9 @@ function getBuildConfig(env: Record<string, string>) {
 				injectRegister: false,
 				useCredentials: true,
 				manifest: {
-					name: 'Vikunja',
-					short_name: 'Vikunja',
-					theme_color: '#1973ff',
+					name: 'Unlimited Aufgaben',
+					short_name: 'Aufgaben',
+					theme_color: '#121518',
 					icons: [
 						{
 							src: './images/icons/android-chrome-192x192.png',

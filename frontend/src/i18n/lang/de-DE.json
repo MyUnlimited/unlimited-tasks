@@ -63,7 +63,7 @@
 		"auth": {
 			"username": "Anmeldename",
 			"usernameEmail": "Anmeldename oder E-Mail-Adresse",
-			"usernamePlaceholder": "z.B. frederick",
+			"usernamePlaceholder": "Dein Anmeldename",
 			"email": "E-Mail-Adresse",
 			"emailPlaceholder": "z.B. frederic{'@'}vikunja.io",
 			"password": "Passwort",
@@ -949,7 +949,9 @@
 		"searchPlaceholder": "Beginne zu schreiben, um zu suchen…",
 		"previous": "Vorherige",
 		"next": "Weiter",
-		"poweredBy": "Powered by Vikunja",
+		"poweredBy": "Basiert auf Vikunja",
+		"sourceCode": "Quellcode",
+		"brandTagline": "Aufgaben, Fehler und Wünsche",
 		"create": "Erstellen",
 		"doit": "Tu es!",
 		"saving": "Speichern…",
@@ -1830,7 +1832,10 @@
 		"15004": "Dieser verknüpfte Account existiert nicht.",
 		"error": "Fehler",
 		"success": "Erfolgreich",
-		"0001": "Das darfst du nicht tun."
+		"0001": "Das darfst du nicht tun.",
+		"90001": "Diese Karte ist reserviert. Ändern lässt sie sich erst nach der Freigabe.",
+		"90002": "Das darf in dieser Spalte nur, wer das Projekt verwaltet.",
+		"90003": "Kommentare einer Reservierung lassen sich nicht ändern."
 	},
 	"about": {
 		"title": "Über",
@@ -2027,5 +2032,14 @@
 		"projectInTrash": "Dieses Projekt ist im Papierkorb. Es wurde {since} gelöscht.",
 		"projectInTrashBy": "Dieses Projekt ist im Papierkorb. {user} hat es {since} gelöscht.",
 		"projectInTrashByYou": "Dieses Projekt ist im Papierkorb. Du hast es {since} gelöscht."
+	},
+	"reservation": {
+		"title": "Reservierung",
+		"free": "Nicht reserviert",
+		"by": "Reserviert von {user}",
+		"reserve": "Reservieren",
+		"release": "Freigeben",
+		"reserveSuccess": "Die Karte ist für dich reserviert.",
+		"releaseSuccess": "Die Karte ist wieder frei."
 	}
 }

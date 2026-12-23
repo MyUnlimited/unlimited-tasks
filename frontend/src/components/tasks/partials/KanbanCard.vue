@@ -78,8 +78,17 @@
 				class="task-progress"
 				:value="task.percent_done * 100"
 			/>
+			<div
+				v-if="task.reservation"
+				class="reservation"
+				:class="{'is-locked': task.reservation.locked}"
+				:title="task.reservation.holder"
+			>
+				<Icon icon="lock" />
+				{{ $t('reservation.by', {user: getDisplayName(task.reservation.user)}) }}
+			</div>
 			<div class="footer">
-				<Labels :labels="task.labels" />
+				<Labels :labels="visibleLabels" />
 				<PriorityLabel
 					:priority="task.priority"
 					:done="task.done"
@@ -183,6 +192,11 @@ const {setDone, isPending: loadingInternal} = useTaskCompletion()
 const showLoading = useDelayedLoading(loadingInternal)
 
 const color = computed(() => getHexColor(props.task.hex_color))
+
+// The reservation line already says it.
+const visibleLabels = computed(() => props.task.reservation
+	? props.task.labels.filter(label => label.title !== 'Reserviert')
+	: props.task.labels)
 
 const projectList = useProjects()
 
@@ -370,6 +384,19 @@ $task-background: var(--white);
 
 	.label-wrapper .tag {
 		margin: .5rem .5rem 0 0;
+	}
+
+	.reservation {
+		display: flex;
+		align-items: center;
+		gap: .375rem;
+		margin-block-end: .5rem;
+		color: var(--primary);
+		font-size: .75rem;
+
+		&.is-locked {
+			color: var(--warning);
+		}
 	}
 
 	.footer {

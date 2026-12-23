@@ -5,6 +5,8 @@ import {useAuthStore} from '@/stores/auth'
 
 const DEFAULT_COLOR_SCHEME_SETTING: BasicColorSchema = 'light'
 
+const ALWAYS_DARK: boolean = true
+
 const CLASS_DARK = 'dark'
 const CLASS_LIGHT = 'light'
 
@@ -21,7 +23,10 @@ export const useColorScheme = createSharedComposable(() => {
 
 	const preferredColorScheme = usePreferredColorScheme()
 
+	// Unlimited: Die Marke gibt es nur dunkel, die Wahl im Konto bleibt ohne Wirkung.
 	const isDark = computed<boolean>(() => {
+		if (ALWAYS_DARK) return true
+
 		if (store.value !== 'auto') {
 			return store.value === 'dark'
 		}

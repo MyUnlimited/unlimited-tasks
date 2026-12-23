@@ -5,7 +5,7 @@ import { useAuthStore } from '@/stores/auth'
 import { useConfigStore } from '@/stores/config'
 import { useColorScheme } from '@/composables/useColorScheme'
 
-import LogoFull from '@/assets/logo-full.svg?component'
+import LogoFull from '@/assets/unlimited-signet.svg?component'
 import LogoFullPride from '@/assets/logo-full-pride.svg?component'
 import {MILLISECONDS_A_HOUR} from '@/constants/date'
 
@@ -39,7 +39,7 @@ const CustomLogo = computed(() => {
 	<div>
 		<Logo
 			v-if="!CustomLogo"
-			alt="Vikunja"
+			alt="Unlimited"
 			class="logo"
 		/>
 		<img

@@ -350,6 +350,9 @@ func (b *Bucket) Create(s *xorm.Session, a web.Auth) (err error) {
 	b.CreatedByID = b.CreatedBy.ID
 
 	b.ID = 0
+	if err = checkBucketProtection(s, a, b); err != nil {
+		return err
+	}
 	_, err = s.Insert(b)
 	if err != nil {
 		return
@@ -376,7 +379,15 @@ func (b *Bucket) Create(s *xorm.Session, a web.Auth) (err error) {
 // @Failure 404 {object} web.HTTPError "The bucket does not exist."
 // @Failure 500 {object} models.Message "Internal error"
 // @Router /projects/{projectID}/views/{view}/buckets/{bucketID} [post]
-func (b *Bucket) Update(s *xorm.Session, _ web.Auth) (err error) {
+func (b *Bucket) Update(s *xorm.Session, a web.Auth) (err error) {
+	stored, err := getBucketByID(s, b.ID)
+	if err != nil {
+		return err
+	}
+	if err = checkBucketProtection(s, a, stored, b.Title); err != nil {
+		return err
+	}
+
 	_, err = s.
 		Where("id = ?", b.ID).
 		Cols(
@@ -403,6 +414,13 @@ func (b *Bucket) Update(s *xorm.Session, _ web.Auth) (err error) {
 // @Failure 500 {object} models.Message "Internal error"
 // @Router /projects/{projectID}/views/{view}/buckets/{bucketID} [delete]
 func (b *Bucket) Delete(s *xorm.Session, a web.Auth) (err error) {
+	stored, err := getBucketByID(s, b.ID)
+	if err != nil {
+		return err
+	}
+	if err = checkBucketProtection(s, a, stored); err != nil {
+		return err
+	}
 
 	// Prevent removing the last bucket
 	total, err := s.Where("project_view_id = ?", b.ProjectViewID).Count(&Bucket{})

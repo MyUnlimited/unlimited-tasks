@@ -1,0 +1,482 @@
+// Gestaltung von Unlimited. Alles, was die Marke betrifft, steht hier, damit neue Versionen von Vikunja
+// möglichst ohne Konflikte übernommen werden können. Werte aus packages/tokens im Repository unlimited.
+
+$fonts: '@/assets/fonts/unlimited/';
+$latin: "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD";
+$latin-ext: "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF";
+
+@mixin unlimited-font($family, $file, $weights) {
+	@font-face {
+		font-family: $family;
+		src: url($fonts + $file + '-latin-wght-normal.woff2') format('woff2');
+		font-weight: $weights;
+		font-display: swap;
+		unicode-range: $latin;
+	}
+
+	@font-face {
+		font-family: $family;
+		src: url($fonts + $file + '-latin-ext-wght-normal.woff2') format('woff2');
+		font-weight: $weights;
+		font-display: swap;
+		unicode-range: $latin-ext;
+	}
+}
+
+@include unlimited-font('Geist Variable', 'geist', 100 900);
+@include unlimited-font('Big Shoulders Display Variable', 'big-shoulders-display', 100 900);
+@include unlimited-font('JetBrains Mono Variable', 'jetbrains-mono', 100 800);
+
+:root.dark {
+	@media screen {
+		--unl-base: hsl(210, 14.3%, 8.2%);
+		--unl-line: hsl(210, 12.5%, 18.8%);
+		--unl-line-subtle: hsl(210, 12.8%, 15.3%);
+		--unl-on-accent: hsl(177.7, 68.4%, 7.5%);
+
+		--grey-50-hsl: 210, 13.8%, 11.4%;
+		--grey-100-hsl: 210, 13.5%, 14.5%;
+		--grey-200: hsl(210, 12.5%, 18.8%);
+		--grey-300: hsl(210, 10.8%, 25.5%);
+		--grey-400: hsl(206, 7%, 52%);
+		--grey-500-hsl: 204, 8%, 63.3%;
+		--grey-600: hsl(204, 9%, 74%);
+		--grey-700: hsl(202, 11%, 84%);
+		--grey-800: hsl(200, 15%, 92.2%);
+		--grey-900-hsl: 200, 15%, 92.2%;
+
+		--site-background: var(--unl-base);
+		--scheme-main: hsl(210, 14.3%, 9.6%);
+		--border: var(--unl-line);
+		--border-light: var(--unl-line-subtle);
+		--input-border-color: hsl(210, 10.8%, 25.5%);
+		--card-border-color: var(--unl-line);
+		--text-light: var(--grey-500);
+		--input-placeholder-color: var(--grey-400);
+
+		--primary-h: 176.7deg;
+		--primary-s: 62.9%;
+		--primary-l: 45.5%;
+		--primary-invert: var(--unl-on-accent);
+		--link: hsl(176.6, 56.6%, 51.2%);
+		--link-hover: hsl(176.6, 56.6%, 62%);
+		--link-invert: var(--unl-on-accent);
+		--switch-view-active-background: var(--grey-100);
+		--switch-view-color: var(--grey-900);
+
+		--success-h: 101.4deg;
+		--success-s: 31%;
+		--success-l: 55.3%;
+		--warning-h: 38.9deg;
+		--warning-s: 87%;
+		--warning-l: 60.8%;
+		--danger-h: 355deg;
+		--danger-s: 82.7%;
+		--danger-l: 66.1%;
+
+		--shadow-xs: none;
+		--shadow-sm: none;
+		--shadow-md: 0 8px 24px hsla(210, 20%, 3%, .5);
+		--shadow-lg: 0 16px 40px hsla(210, 20%, 3%, .6);
+	}
+}
+
+html,
+body {
+	font-size: 16px;
+}
+
+body {
+	font-size: .875rem;
+	color-scheme: dark;
+}
+
+code,
+.task-id {
+	font-family: 'JetBrains Mono Variable', monospace;
+}
+
+// Überschriften in Geist mit Gewicht statt Größe
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-weight: 600 !important;
+	letter-spacing: -.01em;
+}
+
+.button.is-primary,
+.button.is-link {
+	color: var(--unl-on-accent);
+	font-weight: 600;
+}
+
+.button.button {
+	border-radius: 8px;
+	font-size: .875rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.button.button {
+	padding-inline: .75rem;
+
+	&.is-primary,
+	&.is-link {
+		font-weight: 600;
+	}
+}
+
+.tag:not(body) {
+	border-radius: 6px;
+	font-size: .75rem;
+	font-weight: 500;
+	block-size: 1.5rem;
+	padding-inline: .5rem;
+}
+
+// Kopf und Seitenleiste
+.navbar.navbar {
+	border-block-end: 1px solid var(--unl-line-subtle);
+
+	.logo {
+		block-size: 28px;
+		inline-size: auto;
+	}
+
+	.project-title {
+		font-size: 1rem;
+		font-weight: 600;
+	}
+}
+
+.menu-container.menu-container {
+	border-inline-end: 1px solid var(--unl-line-subtle);
+	padding-inline: .5rem;
+
+	.menu-list .list-menu-link,
+	.menu-list li > a,
+	.menu-list li > div > a {
+		font-family: inherit;
+		font-size: .875rem;
+		font-weight: 500;
+		padding-block: .5rem;
+	}
+
+	.navigation-item,
+	.other-menu-items li {
+		border-radius: 8px;
+	}
+
+	.navigation-item:hover,
+	.other-menu-items li:hover {
+		background: var(--grey-100);
+	}
+
+	.navigation-item:has(> a.router-link-exact-active),
+	.other-menu-items li:has(> a.router-link-exact-active) {
+		background: var(--grey-100);
+		box-shadow: inset 2px 0 0 var(--primary);
+	}
+
+	.router-link-exact-active,
+	.router-link-exact-active .icon:not(.handle) {
+		color: var(--grey-900) !important;
+	}
+
+	.top-menu .menu-list .list-menu-link,
+	.top-menu .menu-list li > a {
+		padding-inline-start: 1rem;
+	}
+}
+
+.menu-bottom-links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0 1rem;
+
+	.menu-bottom-link {
+		color: var(--grey-500);
+		font-size: .75rem;
+
+		&:hover {
+			color: var(--grey-800);
+		}
+	}
+}
+
+// Ansichten als Reiter
+.switch-view.switch-view {
+	background: var(--grey-50);
+	border: 1px solid var(--unl-line);
+	border-radius: 10px;
+	padding: 4px;
+	font-size: .875rem;
+
+	.switch-view-button {
+		border-radius: 6px;
+		color: var(--grey-500);
+		font-weight: 500;
+		padding: .25rem .75rem;
+
+		&:not(:last-child) {
+			margin-inline-end: 4px;
+		}
+
+		&.is-active {
+			color: var(--grey-900);
+			font-weight: 600;
+		}
+	}
+}
+
+// Board
+.kanban.kanban {
+	.bucket {
+		background: hsl(210, 14.3%, 9.6%);
+		border: 1px solid var(--unl-line-subtle);
+		border-radius: 12px;
+	}
+
+	.bucket-header {
+		background: transparent;
+		block-size: 48px;
+		padding: 0 .5rem 0 .75rem;
+
+		h2.title.input {
+			background: transparent;
+			border-color: transparent;
+			box-shadow: none;
+			flex: 1;
+			font-size: .875rem;
+			padding-inline: 0;
+		}
+
+		.limit {
+			background: var(--grey-100);
+			border-radius: 6px;
+			color: var(--grey-500);
+			font-size: .75rem;
+			font-weight: 500;
+			line-height: 1.5rem;
+		}
+	}
+
+	// Vikunja färbt die Zeilen heller als den Rest der Spalte.
+	.bucket .task-item {
+		background: transparent;
+	}
+
+	.bucket-footer {
+		background: hsl(210, 14.3%, 9.6%);
+		box-shadow: none;
+
+		.button {
+			background: transparent;
+			border-color: transparent;
+			color: var(--grey-500);
+			font-weight: 500;
+
+			&:hover {
+				background: var(--grey-100);
+				color: var(--grey-900);
+			}
+		}
+	}
+
+	.task {
+		border: 1px solid var(--unl-line);
+		border-radius: 10px;
+		transition: border-color 100ms ease;
+
+		&:hover {
+			border-color: var(--grey-300);
+		}
+
+		> .p-2 {
+			padding: .75rem !important;
+		}
+
+		h3 {
+			font-size: .875rem;
+			font-weight: 500 !important;
+			line-height: 1.5;
+			margin-block: .25rem .5rem;
+		}
+
+		.task-id {
+			font-size: .75rem;
+			margin: 0;
+		}
+
+		.footer {
+			gap: .375rem;
+		}
+
+		.label-wrapper {
+			display: contents;
+
+			.tag {
+				margin: 0;
+			}
+		}
+	}
+}
+
+// Karten, Fenster und Einzelansicht
+.task-view.task-view {
+	.task-header .title,
+	.task-header .task-id {
+		font-size: 1.5rem;
+		line-height: 1.3;
+	}
+
+	.task-header .task-id {
+		color: var(--grey-500);
+		font-weight: 400;
+	}
+
+	.subtitle {
+		color: var(--grey-500);
+		font-size: .875rem;
+
+		a {
+			color: inherit;
+
+			&:hover {
+				color: var(--grey-900);
+			}
+		}
+	}
+
+	.task-section-title,
+	.details h2,
+	.content h2 {
+		font-size: 1rem;
+	}
+
+	.content h3,
+	.task-relations .title {
+		font-size: .875rem;
+	}
+
+	.property dt,
+	.property dd,
+	.property input,
+	.property .multiselect {
+		font-size: .875rem;
+	}
+
+	.property {
+		grid-template-columns: 8.5rem 1fr;
+		border-color: var(--unl-line-subtle);
+	}
+
+	.property-empty {
+		color: var(--grey-400);
+		font-style: normal;
+	}
+
+	// Erledigt ist erst nach dem Klick grün, vorher ein ruhiger Knopf.
+	.button--mark-done.is-pending {
+		background: var(--grey-100) !important;
+		border: 1px solid var(--grey-300);
+		color: var(--grey-900) !important;
+
+		&:hover {
+			background: var(--grey-200);
+		}
+	}
+}
+
+.add-to-home-screen.add-to-home-screen {
+	background: var(--grey-100);
+	border: 1px solid var(--grey-300);
+	border-radius: 10px;
+	color: var(--grey-800);
+	font-size: .875rem;
+}
+
+.card.card,
+.box {
+	border: 1px solid var(--unl-line);
+	border-radius: 12px;
+	box-shadow: none;
+}
+
+.is-modal.task-view-container .task-view {
+	border: 1px solid var(--unl-line);
+	border-radius: 12px;
+}
+
+.dropdown-menu .dropdown-content {
+	background: var(--grey-100);
+	border: 1px solid var(--grey-300);
+	border-radius: 10px;
+	box-shadow: var(--shadow-md);
+}
+
+.input,
+.textarea,
+.select select {
+	border-radius: 8px;
+}
+
+// Anmeldung: die große Wortmarke statt Bild und Signet
+.no-auth-wrapper.no-auth-wrapper {
+	background: var(--unl-base);
+	justify-content: center;
+	padding: 1rem;
+
+	> .logo,
+	.api-config {
+		display: none;
+	}
+
+	.noauth-container {
+		border: 1px solid var(--unl-line);
+		border-radius: 16px;
+		box-shadow: none;
+		min-block-size: 480px;
+		max-inline-size: 960px;
+	}
+
+	.image {
+		background: hsl(210, 14.3%, 9.6%);
+		border-inline-end: 1px solid var(--unl-line);
+		padding: 2rem;
+
+		&::before {
+			display: none;
+		}
+	}
+
+	.content {
+		padding: 2rem;
+	}
+
+	.wordmark {
+		color: var(--grey-900);
+		font-family: 'Big Shoulders Display Variable', sans-serif;
+		font-size: 6rem;
+		font-weight: 900;
+		letter-spacing: -.01em;
+		line-height: .9;
+		text-transform: uppercase;
+
+		span {
+			color: var(--link);
+		}
+	}
+
+	.image-title {
+		color: var(--grey-500);
+		font-size: 1rem;
+		font-weight: 400 !important;
+		margin-block-start: .75rem;
+	}
+}

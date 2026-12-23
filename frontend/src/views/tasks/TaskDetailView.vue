@@ -106,7 +106,7 @@
 						entity-kind="tasks"
 						:entity-id="task.id"
 						class="details d-print-none"
-						:disabled="!canWrite"
+						:disabled="!mayWrite"
 					/>
 
 					<!-- Attachments -->
@@ -177,7 +177,7 @@
 
 					<!-- Comments -->
 					<Comments
-						:can-write="canWrite"
+						:can-write="mayWrite"
 						:task-id="taskId"
 						:project-id="task.project_id"
 					/>
@@ -194,6 +194,12 @@
 					class="action-buttons task-sidebar"
 					:style="{'--sidebar-height': `${sidebarHeight}px`}"
 				>
+					<TaskReservation
+						:task="task"
+						:can-write="mayWrite && !authStore.isLinkShareAuth"
+						:is-admin="isProjectAdmin"
+						class="d-print-none"
+					/>
 					<div
 						v-if="canWrite"
 						class="sidebar-toolbar d-print-none"
@@ -568,6 +574,7 @@ import ColorBubble from '@/components/misc/ColorBubble.vue'
 import AssigneeList from '@/components/tasks/partials/AssigneeList.vue'
 import BucketSelect from '@/components/tasks/partials/BucketSelect.vue'
 import Reactions from '@/components/input/Reactions.vue'
+import TaskReservation from '@/components/unlimited/TaskReservation.vue'
 
 import {getProjectTitle} from '@/helpers/getProjectTitle'
 import {getDefaultProjectView, getProjectViewId} from '@/helpers/projectView'
@@ -774,9 +781,12 @@ const projectRoute = computed(() => ({
 	hash: route.hash,
 }))
 
-const canWrite = computed(() => (
+const mayWrite = computed(() => (
 	(taskQuery.task.value?.max_permission ?? 0) > PERMISSIONS.READ
 ))
+const isProjectAdmin = computed(() => taskQuery.task.value?.max_permission === PERMISSIONS.ADMIN)
+// Comments and reactions stay possible on a task somebody else has reserved.
+const canWrite = computed(() => mayWrite.value && !task.value.reservation?.locked)
 
 const color = computed(() => getHexColor(task.value.hex_color))
 

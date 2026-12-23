@@ -36,21 +36,21 @@ type Provider struct {
 func (p *Provider) FlushCache(_ *user.User) error { return nil }
 
 var avatarBgColors = []string{
-	"#e0f8d9",
-	"#e3f5f8",
-	"#faeefb",
-	"#f1efff",
-	"#ffecf0",
-	"#ffefe4",
-}
-
-var avatarTextColors = []string{
 	"#005f00",
 	"#00548c",
 	"#822198",
 	"#5d26cd",
 	"#9f0850",
 	"#9b2200",
+}
+
+var avatarTextColors = []string{
+	"#e0f8d9",
+	"#e3f5f8",
+	"#faeefb",
+	"#f1efff",
+	"#ffecf0",
+	"#ffefe4",
 }
 
 // GetAvatar returns an initials avatar for a user as SVG

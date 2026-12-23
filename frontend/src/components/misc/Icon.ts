@@ -52,6 +52,7 @@ import {
 	faList,
 	faListOl,
 	faLock,
+	faLockOpen,
 	faMinus,
 	faPaperclip,
 	faPaste,
@@ -173,6 +174,7 @@ library.add(faLayerGroup)
 library.add(faList)
 library.add(faListOl)
 library.add(faLock)
+library.add(faLockOpen)
 library.add(faMinus)
 library.add(faPaperclip)
 library.add(faPaste)

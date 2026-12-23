@@ -118,6 +118,10 @@ func updateTaskBucket(s *xorm.Session, a web.Auth, b *TaskBucket) (err error) {
 		return err
 	}
 
+	if err = checkBucketProtection(s, a, bucket); err != nil {
+		return err
+	}
+
 	// If there is a bucket set, make sure they belong to the same project as the task
 	if view.ID != bucket.ProjectViewID {
 		return ErrBucketDoesNotBelongToProjectView{
@@ -268,6 +272,10 @@ func (b *TaskBucket) Update(s *xorm.Session, a web.Auth) (err error) {
 		return err
 	}
 	if err = lockTaskInView(s, a, view, b.TaskID); err != nil {
+		return err
+	}
+
+	if err = checkTaskReservation(s, a, b.TaskID); err != nil {
 		return err
 	}
 

@@ -87,7 +87,7 @@ func (tp *TaskPosition) CanUpdate(s *xorm.Session, a web.Auth) (bool, error) {
 }
 
 func lockTaskInView(s *xorm.Session, a web.Auth, view *ProjectView, taskID int64) error {
-	if _, err := lockTaskForWrite(s, a, taskID); err != nil {
+	if _, err := lockTaskIgnoringReservation(s, a, taskID); err != nil {
 		return err
 	}
 	fits, err := taskFitsView(s, a, view, taskID)

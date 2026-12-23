@@ -94,11 +94,11 @@ func TestGetAvatar(t *testing.T) {
 		svg2 := string(avatar2)
 
 		// Should have the first background color (index 0)
-		assert.Contains(t, svg1, `fill="#e0f8d9"`)
-		assert.Contains(t, svg2, `fill="#e0f8d9"`)
-		// Should have the first text color (index 0)
 		assert.Contains(t, svg1, `fill="#005f00"`)
 		assert.Contains(t, svg2, `fill="#005f00"`)
+		// Should have the first text color (index 0)
+		assert.Contains(t, svg1, `fill="#e0f8d9"`)
+		assert.Contains(t, svg2, `fill="#e0f8d9"`)
 	})
 
 	t.Run("escapes special characters", func(t *testing.T) {

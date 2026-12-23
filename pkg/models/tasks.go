@@ -191,6 +191,9 @@ type Task struct {
 	// Reactions on that task.
 	Reactions ReactionMap `xorm:"-" json:"reactions" readOnly:"true" doc:"Reactions on this task. Only present when requested via the reactions expand option."`
 
+	// Who currently works on this task. Others can't change it until it is released.
+	Reservation *TaskReservation `xorm:"-" json:"reservation,omitempty" readOnly:"true" doc:"Who currently works on this task. Others can't change it until it is released. Read-only here; use the task-reservation endpoints to change it."`
+
 	// The user who initially created the task.
 	CreatedBy   *user.User `xorm:"-" json:"created_by" valid:"-" readOnly:"true" doc:"The user who created this task. Set by the server."`
 	CreatedByID int64      `xorm:"bigint not null" json:"-"` // ID of the user who put that task on the project
@@ -441,6 +444,15 @@ func lockingSession(s *xorm.Session) *xorm.Session {
 
 // Serialize with task movers because Can* checks read the task without a lock.
 func lockTaskForWrite(s *xorm.Session, a web.Auth, taskID int64) (task Task, err error) {
+	task, err = lockTaskIgnoringReservation(s, a, taskID)
+	if err != nil {
+		return Task{}, err
+	}
+	return task, checkTaskReservation(s, a, taskID)
+}
+
+// For everything which leaves the task itself alone: comments, reactions, sorting.
+func lockTaskIgnoringReservation(s *xorm.Session, a web.Auth, taskID int64) (task Task, err error) {
 	task, err = GetTaskSimple(lockingSession(s), &Task{ID: taskID})
 	if err != nil {
 		return Task{}, err
@@ -851,6 +863,11 @@ func addMoreInfoToTasks(s *xorm.Session, taskMap map[int64]*Task, a web.Auth, vi
 		return
 	}
 
+	err = addReservationsToTasks(s, a, taskIDs, taskMap)
+	if err != nil {
+		return
+	}
+
 	users, err := getUsersOrLinkSharesFromIDs(s, userIDs)
 	if err != nil {
 		return
@@ -1176,6 +1193,10 @@ func resolveProvidedBuckets(s *xorm.Session, a web.Auth, projectID int64, tasks 
 	for _, bucketID := range bucketOrder {
 		bucket, view, err := getBucketInProject(s, bucketID, projectID)
 		if err != nil {
+			return nil, err
+		}
+
+		if err = checkBucketProtection(s, a, bucket); err != nil {
 			return nil, err
 		}
 
@@ -1920,6 +1941,10 @@ func resolveLandingBucket(s *xorm.Session, a web.Auth, values *Task, fields []st
 	}
 	if view.ViewKind != ProjectViewKindKanban || view.BucketConfigurationMode != BucketConfigurationModeManual {
 		return nil, ErrBucketNotInManualKanbanView{BucketID: bucket.ID, ProjectViewID: view.ID}
+	}
+
+	if err = checkBucketProtection(s, a, bucket); err != nil {
+		return nil, err
 	}
 
 	doneNamed := slices.Contains(fields, "done")

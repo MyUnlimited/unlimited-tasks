@@ -2588,6 +2588,10 @@ export type Task = {
      * How the task repeats when marked done: 0 = after repeat_after seconds, 1 = monthly (ignores repeat_after), 2 = from the current date rather than the last set date.
      */
     repeat_mode?: number;
+    /**
+     * Who currently works on this task. Others can't change it until it is released. Read-only here; use the task-reservation endpoints to change it.
+     */
+    readonly reservation?: TaskReservation;
     start_date?: string;
     /**
      * The requesting user's subscription to this task. Read-only here; use the subscription endpoints to change it. Only present when reading a single task.
@@ -2934,6 +2938,10 @@ export type TaskReadOneBody = {
      * How the task repeats when marked done: 0 = after repeat_after seconds, 1 = monthly (ignores repeat_after), 2 = from the current date rather than the last set date.
      */
     repeat_mode?: number;
+    /**
+     * Who currently works on this task. Others can't change it until it is released. Read-only here; use the task-reservation endpoints to change it.
+     */
+    readonly reservation?: TaskReservation;
     start_date?: string;
     /**
      * The requesting user's subscription to this task. Read-only here; use the subscription endpoints to change it. Only present when reading a single task.
@@ -3101,6 +3109,29 @@ export type TaskReminder = {
     relative_period?: number;
     relative_to?: string;
     reminder?: string;
+};
+
+export type TaskReservation = {
+    /**
+     * A URL to the JSON Schema for this object.
+     */
+    readonly $schema?: string;
+    /**
+     * What the reservation is for: repository and branch, or web when made in the browser.
+     */
+    readonly holder?: string;
+    /**
+     * Whether the reservation keeps the requesting user from changing the task.
+     */
+    readonly locked?: boolean;
+    /**
+     * When the reservation was made.
+     */
+    readonly since?: string;
+    /**
+     * Who holds the reservation.
+     */
+    readonly user?: User;
 };
 
 export type Team = {
@@ -3785,6 +3816,10 @@ export type TrashedTask = {
      * How the task repeats when marked done: 0 = after repeat_after seconds, 1 = monthly (ignores repeat_after), 2 = from the current date rather than the last set date.
      */
     repeat_mode?: number;
+    /**
+     * Who currently works on this task. Others can't change it until it is released. Read-only here; use the task-reservation endpoints to change it.
+     */
+    readonly reservation?: TaskReservation;
     start_date?: string;
     /**
      * The requesting user's subscription to this task. Read-only here; use the subscription endpoints to change it. Only present when reading a single task.
@@ -5711,6 +5746,10 @@ export type TaskRelationWritable = {
      * The kind of relation, describing the direction from the base task to the other task (e.g. subtask, blocking, related). The inverse relation is created automatically.
      */
     relation_kind?: 'subtask' | 'parenttask' | 'related' | 'duplicateof' | 'duplicates' | 'blocking' | 'blocked' | 'precedes' | 'follows' | 'copiedfrom' | 'copiedto';
+};
+
+export type TaskReservationWritable = {
+    [key: string]: never;
 };
 
 export type TeamWritable = {
@@ -11784,6 +11823,66 @@ export type TasksRelationsDeleteResponses = {
 };
 
 export type TasksRelationsDeleteResponse = TasksRelationsDeleteResponses[keyof TasksRelationsDeleteResponses];
+
+export type TaskReservationDeleteData = {
+    body?: never;
+    path: {
+        /**
+         * The numeric id of the task.
+         */
+        task: number;
+    };
+    query?: never;
+    url: '/tasks/{task}/reservation';
+};
+
+export type TaskReservationDeleteErrors = {
+    /**
+     * Error
+     */
+    default: VikunjaErrorModel;
+};
+
+export type TaskReservationDeleteError = TaskReservationDeleteErrors[keyof TaskReservationDeleteErrors];
+
+export type TaskReservationDeleteResponses = {
+    /**
+     * No Content
+     */
+    204: void;
+};
+
+export type TaskReservationDeleteResponse = TaskReservationDeleteResponses[keyof TaskReservationDeleteResponses];
+
+export type TaskReservationCreateData = {
+    body?: never;
+    path: {
+        /**
+         * The numeric id of the task.
+         */
+        task: number;
+    };
+    query?: never;
+    url: '/tasks/{task}/reservation';
+};
+
+export type TaskReservationCreateErrors = {
+    /**
+     * Error
+     */
+    default: VikunjaErrorModel;
+};
+
+export type TaskReservationCreateError = TaskReservationCreateErrors[keyof TaskReservationCreateErrors];
+
+export type TaskReservationCreateResponses = {
+    /**
+     * Created
+     */
+    201: TaskReservation;
+};
+
+export type TaskReservationCreateResponse = TaskReservationCreateResponses[keyof TaskReservationCreateResponses];
 
 export type TasksRestoreData = {
     body?: never;
