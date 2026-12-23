@@ -37,7 +37,8 @@ jobs:
       - name: Probe
         run: |
           docker run --detach --name probe --publish 3456:3456 --tmpfs /db:uid=1000 --tmpfs /app/vikunja/files:uid=1000 \
-            --env VIKUNJA_DATABASE_TYPE=sqlite --env VIKUNJA_SERVICE_SECRET=probe "$IMAGE:$TAG"
+            --env VIKUNJA_DATABASE_TYPE=sqlite --env VIKUNJA_SERVICE_SECRET=probe \
+            --env VIKUNJA_SERVICE_PUBLICURL=http://localhost:3456/ "$IMAGE:$TAG"
           for _ in $(seq 30); do info=$(curl -sf localhost:3456/api/v1/info) && break; sleep 1; done
           docker logs probe | tail -5
           [ "$(jq -r .version <<<"$info")" = "v$VERSION" ]
