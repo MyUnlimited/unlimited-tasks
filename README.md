@@ -1,3 +1,21 @@
+# Unlimited Aufgaben
+
+Fork von [Vikunja](https://vikunja.io) 2.9.1 für die Aufgabenverwaltung von Unlimited. Änderungen gegenüber dem Original:
+
+- Eigene Gestaltung: `frontend/src/styles/_unlimited.scss`, Schriften und Signet unter `frontend/src/assets`.
+- Reservierungen: Eine reservierte Karte ändert nur, wer sie hält. Kommentare bleiben für alle möglich. Freigeben dürfen Inhaber und Projektverwaltung. Code: `pkg/models/unlimited_reservation.go`.
+- In die Spalte „Angenommen“ verschiebt nur die Projektverwaltung, Bots nie.
+
+Eigene Tabellen gibt es nicht. Eine Reservierung ist ein Kommentar an der Karte, deshalb geht der Wechsel zurück zum Original derselben Version jederzeit.
+
+**Neue Version von Vikunja übernehmen:** `git remote add upstream https://github.com/go-vikunja/vikunja.git`, `git fetch upstream tag v<Version>`, auf dem Branch `unlimited` mergen, Tests in `pkg/models` laufen lassen.
+
+**Image bauen:** Tag `unlimited-<Version>-<Nummer>` pushen, zum Beispiel `unlimited-2.9.1-1`. Das Image liegt danach unter `ghcr.io/myunlimited/unlimited-tasks`.
+
+Die Lizenz bleibt [AGPL-3.0-or-later](LICENSE), die Rechte am Original liegen beim Vikunja-Projekt. Der Name Unlimited, das Signet und die Wortmarke gehören nicht zur Lizenz. Es folgt die README des Originals.
+
+---
+
 <img src="https://vikunja.io/images/vikunja-logo.svg" alt="" style="display: block;width: 50%;margin: 0 auto;" width="50%"/>
 
 [![Build Status](https://github.com/go-vikunja/vikunja/actions/workflows/ci.yml/badge.svg)](https://github.com/go-vikunja/vikunja/actions/workflows/ci.yml)
