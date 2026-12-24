@@ -112,6 +112,24 @@ func TestTaskReservation(t *testing.T) {
 		require.ErrorAs(t, claim.Update(s, bot), &immutable)
 	})
 
+	t.Run("moves waiting cards to the work column and leaves others alone", func(t *testing.T) {
+		for title, want := range map[string]int64{"Warten auf Sprint": 2, "Backlog": 2, "Review": 1} {
+			t.Run(title, func(t *testing.T) {
+				s, _, member, _ := setupReservationTest(t)
+				_, err := s.ID(1).Cols("title").Update(&Bucket{Title: title})
+				require.NoError(t, err)
+				_, err = s.ID(2).Cols("title", "limit").Update(&Bucket{Title: reservationWorkBucket})
+				require.NoError(t, err)
+
+				require.NoError(t, (&TaskReservation{TaskID: 1}).Create(s, member))
+				position := &TaskBucket{}
+				_, err = s.Where("task_id = 1 AND project_view_id = 4").Get(position)
+				require.NoError(t, err)
+				assert.Equal(t, want, position.BucketID)
+			})
+		}
+	})
+
 	t.Run("only the holder or a human admin releases", func(t *testing.T) {
 		s, owner, member, bot := setupReservationTest(t)
 		require.NoError(t, (&TaskReservation{TaskID: 1}).Create(s, owner))

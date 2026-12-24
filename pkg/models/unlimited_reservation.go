@@ -43,7 +43,7 @@ const (
 )
 
 // Reserving moves a card to the work column only from one of these.
-var reservationWaitingBuckets = []string{"Später", "Fragen offen", "Bereit"}
+var reservationWaitingBuckets = []string{"Warten auf Sprint", "Backlog", "Später", "Fragen offen", "Bereit"}
 
 var (
 	reservationClaimPattern   = regexp.MustCompile(`^\s*(?:<p>)?Reserviert für (\S+) durch [^\s<]+(?:</p>)?\s*$`)
