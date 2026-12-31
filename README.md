@@ -5,6 +5,7 @@ Fork von [Vikunja](https://vikunja.io) 2.9.1 für die Aufgabenverwaltung von Unl
 - Eigene Gestaltung: `frontend/src/styles/_unlimited.scss`, Schriften und Signet unter `frontend/src/assets`.
 - Reservierungen: Eine reservierte Karte ändert nur, wer sie hält. Kommentare bleiben für alle möglich. Freigeben dürfen Inhaber und Projektverwaltung. Code: `pkg/models/unlimited_reservation.go`.
 - In die Spalte „Angenommen“ verschiebt nur die Projektverwaltung, Bots nie.
+- Die Projektverwaltung darf fremde Kommentare löschen, auch als Bot, außer den Kommentaren einer Reservierung. Code: `pkg/models/unlimited_comments.go`.
 
 Eigene Tabellen gibt es nicht. Eine Reservierung ist ein Kommentar an der Karte, deshalb geht der Wechsel zurück zum Original derselben Version jederzeit.
 

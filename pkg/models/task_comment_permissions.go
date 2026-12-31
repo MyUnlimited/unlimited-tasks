@@ -49,9 +49,13 @@ func (tc *TaskComment) canUserModifyTaskComment(s *xorm.Session, a web.Auth) (bo
 	return a.GetID() == savedComment.AuthorID, nil
 }
 
-// CanDelete checks if a user can delete a comment
+// CanDelete checks if a user can delete a comment. Project admins can delete comments of others as well.
 func (tc *TaskComment) CanDelete(s *xorm.Session, a web.Auth) (bool, error) {
-	return tc.canUserModifyTaskComment(s, a)
+	can, err := tc.canUserModifyTaskComment(s, a)
+	if can || err != nil {
+		return can, err
+	}
+	return tc.canAdminDeleteComment(s, a)
 }
 
 // CanUpdate checks if a user can update a comment

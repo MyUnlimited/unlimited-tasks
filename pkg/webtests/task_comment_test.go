@@ -146,7 +146,7 @@ func TestTaskComments(t *testing.T) {
 			assertHandlerErrorCode(t, err, models.ErrCodeTaskDoesNotExist)
 		})
 		t.Run("Permissions check", func(t *testing.T) {
-			// Only the own comments can be deleted
+			// Only the own comments can be deleted, project admins can delete all (Unlimited, models/unlimited_comments.go)
 			t.Run("Forbidden", func(t *testing.T) {
 				_, err := testHandler.testDeleteWithUser(nil, map[string]string{"task": "14", "commentid": "2"})
 				require.Error(t, err)
@@ -163,9 +163,9 @@ func TestTaskComments(t *testing.T) {
 				assert.Contains(t, getHTTPErrorMessage(err), `Forbidden`)
 			})
 			t.Run("Shared Via Team admin", func(t *testing.T) {
-				_, err := testHandler.testDeleteWithUser(nil, map[string]string{"task": "17", "commentid": "5"})
-				require.Error(t, err)
-				assert.Contains(t, getHTTPErrorMessage(err), `Forbidden`)
+				rec, err := testHandler.testDeleteWithUser(nil, map[string]string{"task": "17", "commentid": "5"})
+				require.NoError(t, err)
+				assert.Contains(t, rec.Body.String(), `Successfully deleted.`)
 			})
 
 			t.Run("Shared Via User readonly", func(t *testing.T) {
@@ -179,9 +179,9 @@ func TestTaskComments(t *testing.T) {
 				assert.Contains(t, getHTTPErrorMessage(err), `Forbidden`)
 			})
 			t.Run("Shared Via User admin", func(t *testing.T) {
-				_, err := testHandler.testDeleteWithUser(nil, map[string]string{"task": "20", "commentid": "8"})
-				require.Error(t, err)
-				assert.Contains(t, getHTTPErrorMessage(err), `Forbidden`)
+				rec, err := testHandler.testDeleteWithUser(nil, map[string]string{"task": "20", "commentid": "8"})
+				require.NoError(t, err)
+				assert.Contains(t, rec.Body.String(), `Successfully deleted.`)
 			})
 
 			t.Run("Shared Via Parent Project Team readonly", func(t *testing.T) {
@@ -195,9 +195,9 @@ func TestTaskComments(t *testing.T) {
 				assert.Contains(t, getHTTPErrorMessage(err), `Forbidden`)
 			})
 			t.Run("Shared Via Parent Project Team admin", func(t *testing.T) {
-				_, err := testHandler.testDeleteWithUser(nil, map[string]string{"task": "23", "commentid": "11"})
-				require.Error(t, err)
-				assert.Contains(t, getHTTPErrorMessage(err), `Forbidden`)
+				rec, err := testHandler.testDeleteWithUser(nil, map[string]string{"task": "23", "commentid": "11"})
+				require.NoError(t, err)
+				assert.Contains(t, rec.Body.String(), `Successfully deleted.`)
 			})
 
 			t.Run("Shared Via Parent Project User readonly", func(t *testing.T) {
@@ -211,9 +211,9 @@ func TestTaskComments(t *testing.T) {
 				assert.Contains(t, getHTTPErrorMessage(err), `Forbidden`)
 			})
 			t.Run("Shared Via Parent Project User admin", func(t *testing.T) {
-				_, err := testHandler.testDeleteWithUser(nil, map[string]string{"task": "26", "commentid": "14"})
-				require.Error(t, err)
-				assert.Contains(t, getHTTPErrorMessage(err), `Forbidden`)
+				rec, err := testHandler.testDeleteWithUser(nil, map[string]string{"task": "26", "commentid": "14"})
+				require.NoError(t, err)
+				assert.Contains(t, rec.Body.String(), `Successfully deleted.`)
 			})
 		})
 	})

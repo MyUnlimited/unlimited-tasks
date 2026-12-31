@@ -3000,7 +3000,7 @@ export const taskCommentsCreate = <ThrowOnError extends boolean = true>(options:
 /**
  * Delete a comment of a task
  *
- * Deletes a comment of a task. The comment must belong to the task in the path, and only its author may delete it.
+ * Deletes a comment of a task. The comment must belong to the task in the path, and only its author or a project admin may delete it.
  */
 export const taskCommentsDelete = <ThrowOnError extends boolean = true>(options: Options<TaskCommentsDeleteData, ThrowOnError>): RequestResult<TaskCommentsDeleteResponses, TaskCommentsDeleteErrors, ThrowOnError> => (options.client ?? client).delete<TaskCommentsDeleteResponses, TaskCommentsDeleteErrors, ThrowOnError>({
     security: [{

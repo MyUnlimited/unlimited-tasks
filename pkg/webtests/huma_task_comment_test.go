@@ -19,6 +19,7 @@ package webtests
 import (
 	"net/http"
 	"net/url"
+	"strings"
 	"testing"
 
 	"code.vikunja.io/api/pkg/db"
@@ -332,9 +333,9 @@ func TestHumaTaskComment(t *testing.T) {
 			assert.Equal(t, http.StatusForbidden, getHTTPErrorCode(err))
 		})
 
-		// Author-only matrix for delete, mirroring the update matrix above:
-		// write/admin access is not enough — only the author may delete.
-		t.Run("Permissions check (author-only)", func(t *testing.T) {
+		// Mirrors the update matrix above, except that project admins may delete
+		// comments of others (Unlimited, models/unlimited_comments.go).
+		t.Run("Permissions check", func(t *testing.T) {
 			cases := map[string]struct {
 				task    string
 				comment string
@@ -356,6 +357,10 @@ func TestHumaTaskComment(t *testing.T) {
 			for name, c := range cases {
 				t.Run(name, func(t *testing.T) {
 					_, err := onTaskAs(c.task, &testuser1).testDeleteWithUser(nil, map[string]string{"commentid": c.comment})
+					if strings.HasSuffix(name, " admin") {
+						require.NoError(t, err)
+						return
+					}
 					require.Error(t, err)
 					assert.Equal(t, http.StatusForbidden, getHTTPErrorCode(err))
 				})

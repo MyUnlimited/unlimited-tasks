@@ -84,7 +84,7 @@ func RegisterTaskCommentRoutes(api huma.API) {
 	Register(api, huma.Operation{
 		OperationID: "task-comments-delete",
 		Summary:     "Delete a comment of a task",
-		Description: "Deletes a comment of a task. The comment must belong to the task in the path, and only its author may delete it.",
+		Description: "Deletes a comment of a task. The comment must belong to the task in the path, and only its author or a project admin may delete it.",
 		Method:      http.MethodDelete,
 		Path:        "/tasks/{task}/comments/{commentid}",
 		Tags:        tags,
